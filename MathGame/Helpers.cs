@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MathGame.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,11 +7,11 @@ namespace MathGame
 {
     internal class Helpers
     {
-        static List<string> games = new();
+        internal static List<Game> games = new();
 
-        internal static void AddToHistory(int score, string type)
+        internal static void AddToHistory(int score, GameType type)
         {
-            games.Add($"{DateTime.Now} - {type}: Score = {score} ");
+            games.Add(new Game { Score = score, Date = DateTime.Now, Type = type});
         }
 
         internal static void GetGames()
@@ -21,9 +22,9 @@ namespace MathGame
 
             if (games.Count > 0)
             {
-                foreach (string game in games)
+                foreach (Game game in games)
                 {
-                    Console.WriteLine(game);
+                    Console.WriteLine($"{game.Date} - {game.Type}: {game.Score}pts");
                 }
             }
             else
@@ -53,6 +54,31 @@ namespace MathGame
             result[0] = first;
             result[1] = second;
             return result;
+        }
+
+        internal static string? ValidateResult(string result)
+        {
+            while (string.IsNullOrEmpty(result) || !Int32.TryParse(result, out _))
+            {
+                Console.WriteLine("Your answer need to be an integer. Try again.");
+                result = Console.ReadLine();
+            }
+
+            return result;
+        }
+
+        internal static string? GetName()
+        {
+            Console.WriteLine("Please type your name");
+            var name = Console.ReadLine();
+
+            while(string.IsNullOrEmpty(name))
+            {
+                Console.WriteLine("Name can't be empty");
+                name = Console.ReadLine();
+            }
+
+            return name;
         }
     }
 }

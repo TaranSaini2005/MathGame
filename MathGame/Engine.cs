@@ -1,6 +1,8 @@
-﻿namespace MathGame
+﻿using MathGame.Models;
+
+namespace MathGame
 {
-    internal class Game
+    internal class Engine
     {
         internal void AdditionGame(string message)
         {
@@ -17,6 +19,8 @@
 
                 Console.WriteLine($"{first} + {second}");
                 var result = Console.ReadLine();
+                result = Helpers.ValidateResult(result);
+           
 
                 if (int.Parse(result) == first + second)
                 {
@@ -40,7 +44,7 @@
                 Console.ReadLine();
             }
 
-            Helpers.AddToHistory(score, "Addition");
+            Helpers.AddToHistory(score, GameType.Additon);
         }
 
         internal void SubrtactionGame(string message)
@@ -58,6 +62,7 @@
 
                 Console.WriteLine($"{first} - {second}");
                 var result = Console.ReadLine();
+                result = Helpers.ValidateResult(result);
 
                 if (int.Parse(result) == first - second)
                 {
@@ -81,7 +86,7 @@
                 Console.ReadLine();
             }
 
-            Helpers.AddToHistory(score, "Subrtaction");
+            Helpers.AddToHistory(score, GameType.Subtraction);
         }
 
         internal void MultiplicationGame(string message)
@@ -99,6 +104,7 @@
 
                 Console.WriteLine($"{first} * {second}");
                 var result = Console.ReadLine();
+                result = Helpers.ValidateResult(result);
 
                 if (int.Parse(result) == first * second)
                 {
@@ -122,7 +128,7 @@
                 Console.ReadLine();
             }
 
-            Helpers.AddToHistory(score, "Multiplication");
+            Helpers.AddToHistory(score, GameType.Multiplication);
         }
 
         internal void DivisionGame(string message)
@@ -142,6 +148,7 @@
 
                 Console.WriteLine($"{first} / {second}");
                 var result = Console.ReadLine();
+                result = Helpers.ValidateResult(result);
 
                 if (int.Parse(result) == first / second)
                 {
@@ -165,7 +172,7 @@
                 Console.ReadLine();
             }
 
-            Helpers.AddToHistory(score, "Division");
+            Helpers.AddToHistory(score, GameType.Division);
         }
 
         int[] GetDivisionNumbers()

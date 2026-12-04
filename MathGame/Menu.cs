@@ -6,12 +6,15 @@ namespace MathGame
 {
     internal class Menu
     {
-        Game game = new();
+        Engine engine = new();
 
         internal void ShowMenu(string? name, DateTime date)
         {
             Console.WriteLine("----------------------------------------");
-            Console.WriteLine($"Hello {name}.It's {date}. This is your math's game. That's great that you're working on improving yourself\n");
+            Console.WriteLine($"Hello {name}.It's {date}. This is your math's game.\n");
+            Console.WriteLine("Press any key to show menu");
+            Console.ReadLine();
+            Console.WriteLine("\n");
 
             bool isGameOn = true;
 
@@ -32,16 +35,16 @@ namespace MathGame
                 switch (selection)
                 {
                     case "a":
-                        game.AdditionGame("Addition game");
+                        engine.AdditionGame("Addition game");
                         break;
                     case "s":
-                        game.SubrtactionGame("Subrtaction game");
+                        engine.SubrtactionGame("Subrtaction game");
                         break;
                     case "m":
-                        game.MultiplicationGame("Multiplication game");
+                        engine.MultiplicationGame("Multiplication game");
                         break;
                     case "d":
-                        game.DivisionGame("Division game");
+                        engine.DivisionGame("Division game");
                         break;
                     case "h":
                         Helpers.GetGames();
